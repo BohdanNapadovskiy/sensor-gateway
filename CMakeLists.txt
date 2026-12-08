@@ -6,9 +6,25 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-include(CTest)
 add_library(sg_warnings INTERFACE)
-target_compile_options(sg_warnings INTERFACE -Wall -Wextra -Wpedantic)
+target_compile_options(sg_warnings INTERFACE
+        -Wall -Wextra -Wpedantic
+        -Wshadow -Wnon-virtual-dtor -Wold-style-cast
+        -Wcast-align -Wunused -Woverloaded-virtual
+        -Wconversion -Wsign-conversion -Wnull-dereference
+        -Wdouble-promotion -Wformat=2
+        -Werror=return-type
+)
+
+set(SG_HAL_SOURCES
+        hal/src/posix/unique_fd.cpp
+)
+
+add_library(sg_hal STATIC ${SG_HAL_SOURCES})
+target_include_directories(sg_hal PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/hal/include)
+target_link_libraries(sg_hal PRIVATE sg_warnings)
+
+include(CTest)
 
 if (BUILD_TESTING)
     add_subdirectory(tests)
