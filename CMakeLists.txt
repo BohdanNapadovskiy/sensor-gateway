@@ -16,13 +16,19 @@ target_compile_options(sg_warnings INTERFACE
         -Werror=return-type
 )
 
+add_library(sg_common INTERFACE)
+target_include_directories(sg_common INTERFACE
+        ${CMAKE_CURRENT_SOURCE_DIR}/common/include
+)
+
 set(SG_HAL_SOURCES
         hal/src/posix/unique_fd.cpp
 )
-
 add_library(sg_hal STATIC ${SG_HAL_SOURCES})
 target_include_directories(sg_hal PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/hal/include)
+
 target_link_libraries(sg_hal PRIVATE sg_warnings)
+target_link_libraries(sg_hal PUBLIC sg_common)
 
 include(CTest)
 
