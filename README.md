@@ -27,8 +27,8 @@ UART loopback or ESP32. Wiring: [`docs/wiring/`](docs/wiring/).
 
 ## Dependencies
 
-- Ubuntu 24.04 (or Raspberry Pi OS 64-bit), ROS 2 Jazzy
-- CMake ≥ 3.22, GCC with C++20
+- Ubuntu 24.04 (or Raspberry Pi OS Trixie 64-bit — Bookworm ships GCC 12), ROS 2 Jazzy
+- CMake ≥ 3.22, GCC ≥ 13 with C++23 (`std::expected` for error handling)
 - libgpiod **v2.1.3** (v2 API), built from source — distro packages on Ubuntu 24.04 /
   Raspberry Pi OS Bookworm ship 1.6.3 (v1 API, incompatible)
 - `i2c-tools`, `socat`, Google Test / Google Mock
