@@ -1,0 +1,21 @@
+# Build output
+build/
+build-*/
+cmake-build-*/
+install/
+log/
+
+# IDE / tools
+.idea/
+.vscode/
+compile_commands.json
+.cache/
+
+# Local notes
+IMPLEMENTATION.md
+
+# Compiled artifacts
+*.o
+*.a
+*.so
+*.out
