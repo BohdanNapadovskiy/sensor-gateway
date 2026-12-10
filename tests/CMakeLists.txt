@@ -8,6 +8,7 @@ add_executable(sg_tests
         unit/unique_fd_test.cpp
         unit/error_test.cpp
         unit/fake_i2c_test.cpp
+        unit/gpio_mock_test.cpp
 )
 target_link_libraries(sg_tests PRIVATE
         sg_warnings
